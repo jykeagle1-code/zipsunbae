@@ -1,0 +1,184 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://dapi.kakao.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://*.kakao.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>보유세 계산기 · 1주택 재산세 · 종부세 | 집선배</title><meta name="description" content="공시가격을 넣으면 1세대 1주택 재산세 · 도시지역분 · 지방교육세 · 종부세 · 농특세를 계산합니다(2027년 납세분, 2026.12 개정 종부세 반영)"><meta property="og:title" content="보유세 계산기 · 1주택 재산세 · 종부세 | 집선배"><meta property="og:description" content="공시가격을 넣으면 1세대 1주택 재산세 · 도시지역분 · 지방교육세 · 종부세 · 농특세를 계산합니다(2027년 납세분, 2026.12 개정 종부세 반영)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"><link rel="icon" href="assets/logo.svg"></head><body>
+<header><div class="wrap"><a class="logo" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="10 14 180 180"><path d="M48 24H152A28 28 0 0 1 180 52V126A28 28 0 0 1 152 154H96L60 186V154H48A28 28 0 0 1 20 126V52A28 28 0 0 1 48 24Z" fill="#1F3F66"/><path d="M100 48 150 92H134V132H66V92H50Z" fill="#fff"/><rect x="90" y="100" width="20" height="32" rx="3" fill="#F08A3C"/></svg><span>집선배</span></a><nav><a href="movein/index.html">지도</a><a href="loan.html" class=on>내 예산</a><a href="market.html">시장</a><a href="guide.html">가이드북</a></nav></div></header>
+<main><div class="wrap"><div class="crumb"><a href="index.html">홈</a> › <a href="loan.html">내 예산</a></div><h1>보유세 계산기</h1><div class="mem">1세대 1주택 · 재산세 · 종부세 · 공시가격 기준 간편 추정</div><form class="cf" id="hf" onsubmit="return false"><label>공시가격(억)<input id="hp" type="number" inputmode="decimal" min="0" step="0.01" value="9"></label><label>시세로 넣기(억)<input id="hs" type="number" inputmode="decimal" min="0" step="0.1" placeholder="시세의 69%로 공시가격 추정"></label><label class="ck" style="grid-column:1/-1"><input id="hres" type="checkbox" checked> 내가 사는 집(실거주) · 종부세 공제 14억, 아니면 12억</label></form><div class="ac" id="hr" style="margin-top:10px"></div><div class="src" id="hn"></div><script>const RULES={
+ "_설명": "집선배 대출 · 취득 비용 규칙 한 곳(2026-12-03 저자 '계산통일'). 사이트 계산기(finder_engine.js · loan.html)와 가이드북(guide_front.py, home_calc.py)이 모두 이 파일을 읽음. 소득 단위 만원, 집값 · 금액 단위 억",
+ "기준": "2026-12-03 · 금융위 6.27 · 9.7 · 10.15, 주택도시기금 · 주택금융공사 안내 2026, 은행연합회 2026.9 5대 은행 평균",
+ "bank": {"rate": 0.05, "dsr": 0.4},
+ "bank2": {"rate": 0.058, "dsr": 0.5},
+ "stress": {"capital": 0.03, "local": 0.0075},
+ "regCap": {"tiers": [[15, 6], [25, 4]], "top": 2, "_적용": "수도권 · 규제지역(시가 15억↓ 6억 · 25억↓ 4억 · 그 위 2억), 그 외 지역은 상한 없음"},
+ "bankLTV": {"reg": {"first": 0.7, "seomin": 0.6, "base": 0.4}, "other": {"first": 0.8, "base": 0.7}},
+ "seomin": {"inc": 9000, "price": 8},
+ "termMaxCapital": 30,
+ "assetMax": 5.11,
+ "didim": {"inc": {"base": 6000, "firstOrKids2": 7000, "newly": 8500}, "newlyOne": 6000,
+           "price": {"base": 5, "newlyOrKids2": 6, "singleHead": 3},
+           "cap": {"base": 2, "first": 2.4, "newlyOrKids2": 3.2, "singleHead": 1.5, "singleHeadFirst": 2},
+           "ltv": {"base": 0.7, "firstLocal": 0.8}, "dti": 0.6},
+ "newly": {"inc": 8500, "price": 6, "cap": 3.2, "ltv": {"capital": 0.7, "local": 0.8}, "dti": 0.6},
+ "baby": {"incSingle": 13000, "incBoth": 20000, "incEach": 13000, "price": 9, "cap": 4, "ltv": {"base": 0.7, "firstLocal": 0.8}, "dti": 0.6},
+ "bogum": {"price": 6, "inc": {"base": 7000, "newly": 8500, "kids1": 9000, "kids2": 10000}, "newlyOne": 7000,
+           "ltv": {"regNotFirst": 0.6, "base": 0.7}, "dti": {"regNotFirst": 0.5, "base": 0.6},
+           "cap": {"base": 3.6, "first": 4.2, "kids2": 4}, "rate": 0.051, "regAdd": 0.002, "termMax": 50},
+ "cost": {
+   "acq": {"low": 6, "high": 9, "lowRate": 0.01, "highRate": 0.03, "eduMult": 1.1, "rateRound": 4, "_세율": "6~9억 세율은 소수 넷째 자리까지 반올림(위택스 미리계산과 같음, 7억 1.67%)"},
+   "rural": {"areaOver": 85, "rate": 0.002, "reliefRate": 0.2, "_감면분": "85㎡ 초과는 감면받은 취득세의 20%를 농특세로 냄(농특세법 5조 1항 1호), 85㎡ 이하는 서민주택이라 비과세(4조 9호)"},
+   "firstRelief": {"amount": 0.02, "priceMax": 12, "_교육세": "감면율만큼 지방교육세도 줄어듦(지방세법 151조 1항 1호 다목), 2028.12.31까지"},
+   "broker": [[0.5, 0.006, 0.0025], [2, 0.005, 0.008], [9, 0.004, null], [12, 0.005, null], [15, 0.006, null], [null, 0.007, null]],
+   "brokerVAT": 1.1,
+   "registry": {"pubRatio": 0.69, "bond": [[0.2, 0], [0.5, 0.013], [1, 0.019], [1.6, 0.021], [2.6, 0.023], [6, 0.026], [null, 0.031]],
+                "discount": 0.1315, "discountDay": "2026-12-18", "stamp": [[1, 0], [10, 0.0015], [null, 0.0035]], "fee": 0.00015, "scrivener": 0.006,
+                "_설명": "국민주택채권 : 시가표준액(공시가, 시세의 약 69%) 구간별 매입률(서울 · 광역시, 주택도시기금법 시행령 별표) × 즉시 매도 할인율(우리은행 고시) + 인지세(주택 1억 이하 없음 · 10억 이하 15만 · 넘으면 35만) + 등기신청수수료 1.5만 + 법무사 보수 어림 60만(부가세 포함, 견적마다 다름)"}
+ },
+ "regAreas": ["서울", "과천시", "광명시", "성남시 분당구", "성남시 수정구", "성남시 중원구", "수원시 영통구", "수원시 장안구", "수원시 팔달구", "안양시 동안구", "용인시 수지구", "의왕시", "하남시", "화성시 동탄구", "용인시 기흥구", "구리시"],
+ "_regAreas": "규제지역(조정대상 · 투기과열) : 10.15 서울 25개 구 · 경기 12곳 + 6.30 화성 동탄구 · 용인 기흥구 · 구리시",
+ "hold": {"year": 2027, "pubRatio": 0.69,
+   "propFmvOne": [[3, 0.43], [6, 0.44], [null, 0.45]], "propFmv": 0.6, "propOneMax": 9,
+   "propOne": [[0.6, 0.0005], [1.5, 0.001], [3, 0.002], [null, 0.0035]],
+   "propStd": [[0.6, 0.001], [1.5, 0.0015], [3, 0.0025], [null, 0.004]],
+   "city": 0.0014, "propEdu": 0.2,
+   "jongDedRes": 14, "jongDed": 12, "jongFmv": 0.7, "jong": [[3, 0.005], [6, 0.007], [12, 0.013], [25, 0.015], [50, 0.02], [94, 0.027], [null, 0.035]], "jongRural": 0.2,
+   "_설명": "1세대 1주택 기준(2027년 납세분, 과세기준일 2027.6.1) : 재산세 = 공시가 × 공정시장가액비율(3억 이하 43% · 6억 이하 44% · 넘으면 45%) 누진, 공시가 9억 이하는 특례세율 · 도시지역분 0.14% · 지방교육세 20% / 종부세 = (공시가 − 실거주 14억 · 비거주 12억) × 70% 누진 0.5~3.5% − 재산세 겹친 몫 + 농특세 20% · 고령 · 장기보유 공제와 세부담 상한(150%)은 넣지 않음",
+   "_개정": "종합부동산세법 개정 2026.12.2 국회 본회의 통과(정부안대로) : 1주택 공제 실거주 14억 · 비거주 12억(2027년분부터), 공정시장가액비율 하한 60→70%, 2주택 이하 세율 6억 넘는 구간 인상(1.0~2.7 → 1.3~3.5%), 2028년분부터 주택 수 구분 없는 단일 세율 0.5~5.0%",
+   "_재산세": "2027년 재산세 공정시장가액비율(43~45%)과 9억 이하 1주택 특례세율은 2026년 값을 그대로 둠, 지방세법 · 시행령 연말 개정 뒤 확인",
+   "_2026": {"jongDed": 12, "jongFmv": 0.6, "jong": [[3, 0.005], [6, 0.007], [12, 0.01], [25, 0.013], [50, 0.015], [94, 0.02], [null, 0.027]]}}
+}
+;
+/* 상품 찾기 계산 엔진 : 2026-10-29 '나에게 맞는 대출 찾기'(claude.ai/artifact/PUK15SmVVvJx4qQxwcPEjt)의 계산 그대로 · 2026-11-12 사이트 '내 조건에 맞는 집값 범위 계산기' · '갈아타기 자금 계획'이 같이 씀 */
+const PROD=[
+ {k:'didim',n:'내집마련 디딤돌',o:'주택도시기금',c:'--c-didim'},
+ {k:'newly',n:'신혼부부전용 구입',o:'주택도시기금',c:'--c-newly'},
+ {k:'baby',n:'신생아특례 디딤돌',o:'주택도시기금',c:'--c-baby'},
+ {k:'bogum',n:'보금자리론',o:'주택금융공사',c:'--c-bogum'},
+ {k:'bank',n:'은행 주담대',o:'DSR 40%',c:'--c-bank'},
+ {k:'bank2',n:'2금융 주담대',o:'DSR 50% · 보험·상호금융',c:'--c-bank2'}];
+const userRate={};const $=id=>document.getElementById(id);
+// 월 원리금균등 상환액(원금 P 억, 연이율 r, n년) → 만원
+const pmt=(P,r,n)=>{const i=r/12,m=n*12;return i===0?P*1e4/m:P*1e4*i/(1-Math.pow(1+i,-m));};
+// 1년 상환 가능액(만원) → 원금(억)
+const pvY=(payY,r,n)=>{if(payY<=0)return 0;const i=r/12,m=n*12,p=payY/12;return p*(1-Math.pow(1+i,-m))/i/1e4;};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const fmt=(x,d=1)=>(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);
+// 2026-12-03 저자 '계산통일' : 숫자는 모두 RULES(05_사이클측정봇/대출한도/home_rules.json, 빌드 때 앞에 넣음)에서 — 가이드북 home_calc.py 와 같은 식
+// 취득세(지방교육세 포함) · 85㎡ 초과 농어촌특별세 · 생애최초 감면 / 중개 = 법정 상한 요율(부가세 포함) / 등기 = 법무사 · 채권 할인 등
+// 12-03 검산 : 6~9억 세율 소수 넷째 자리 반올림(위택스와 같음) · 생애최초 감면은 지방교육세도 같은 비율로 · 85㎡ 초과는 감면분의 20% 농특세
+function acqTax(price,first,big){const A=RULES.cost.acq,F=RULES.cost.firstRelief,U=RULES.cost.rural;let r=price<=A.low?A.lowRate:price<=A.high?A.lowRate+(price-A.low)/(A.high-A.low)*(A.highRate-A.lowRate):A.highRate;r=Math.round(r*10**A.rateRound)/10**A.rateRound;const T=price*r,rel=(first&&price<=F.priceMax)?Math.min(T,F.amount):0;let tax=(T-rel)*A.eduMult;if(big)tax+=price*U.rate+rel*U.reliefRate;return tax}
+function brokFee(price){for(const [lim,r,cap] of RULES.cost.broker){if(lim===null||price<lim){let f=price*r;if(cap!==null)f=Math.min(f,cap);return f*RULES.cost.brokerVAT}}}
+// 등기 : 국민주택채권 할인료(공시가 구간 매입률 × 할인율) + 인지세 + 수수료 + 법무사 어림
+function regFee(price,pubIn){const G=RULES.cost.registry,pub=pubIn>0?pubIn:price*G.pubRatio,br=G.bond.find(([l])=>l===null||pub<l)[1],st=G.stamp.find(([l])=>l===null||price<=l)[1];return pub*br*G.discount+st+G.fee+G.scrivener}
+// 12-03 2차 : 1세대 1주택 보유세(home_calc.hold_tax 와 같은 식)
+function prog(b,br){let t=0,lo=0;for(const [hi,r] of br){const top=hi===null?b:Math.min(b,hi);if(top>lo)t+=(top-lo)*r;if(hi===null||b<=hi)break;lo=hi}return t}
+function holdTax(pub,res=true){const H=RULES.hold,fm=H.propFmvOne.find(([l])=>l===null||pub<=l)[1],base=pub*fm,prop=prog(base,pub<=H.propOneMax?H.propOne:H.propStd),city=base*H.city,edu=prop*H.propEdu,bj=Math.max(0,(pub-(res?H.jongDedRes:H.jongDed))*H.jongFmv);let jong=0;if(bj>0)jong=Math.max(0,prog(bj,H.jong)-Math.min(prop,bj*fm*H.propStd[H.propStd.length-1][1]));const rural=jong*H.jongRural;return {prop,city,edu,jong,rural,sum:prop+city+edu+jong+rural}}
+function isReg(gu){return RULES.regAreas.some(a=>a==='서울'?gu.startsWith('서울'):gu===a)}
+function cost(price,first,big){return acqTax(price,first,big)+brokFee(price)+regFee(price)}
+function regionCap(price,u){const C=RULES.regCap;if(u.region==='local')return 1e9;for(const [lim,c] of C.tiers)if(price<=lim)return c;return C.top}
+function calc(u){
+  const R=RULES, inc=u.incA+u.incB, newly=u.marry==='new', reg=u.region==='reg', capReg=u.region!=='local', term=u.term;
+  const policyTerm=Math.min(term,R.termMaxCapital), hasSpouse=u.marry!=='single';
+  const singleHead=!hasSpouse;
+  const out=[];
+  const pushNo=(k,why)=>out.push({k,ok:false,why});
+  // ① 디딤돌
+  (()=>{const D=R.didim;
+    if(u.own) return pushNo('didim','무주택 세대주만');
+    if(singleHead&&u.age<30) return pushNo('didim','30세 미만 단독세대주는 부양 6개월 있어야(확인 필요)');
+    if(!u.small) return pushNo('didim','전용 85㎡ 넘음');
+    if(u.asset>R.assetMax) return pushNo('didim',`순자산 ${R.assetMax}억 넘음`);
+    let lim=u.first||u.kids>=2?D.inc.firstOrKids2:D.inc.base; if(newly)lim=D.inc.newly;
+    let baseInc=inc, one=false;
+    if(inc>lim){ if(newly&&u.incA<=D.newlyOne){baseInc=u.incA;one=true;} else return pushNo('didim',`부부 합산 ${inc.toLocaleString()}만 > ${lim.toLocaleString()}만`); }
+    let pmax=(newly||u.kids>=2)?D.price.newlyOrKids2:D.price.base, cap=(newly||u.kids>=2)?D.cap.newlyOrKids2:(u.first?D.cap.first:D.cap.base);
+    if(singleHead&&u.age>=30){pmax=D.price.singleHead;cap=u.first?D.cap.singleHeadFirst:D.cap.singleHead;}
+    if(u.price>pmax) return pushNo('didim',`집값 ${pmax}억 넘음`);
+    const ltv=(u.first&&!capReg)?D.ltv.firstLocal:D.ltv.base;
+    let r=2.85+clamp(baseInc/8500,0,1)*1.3; if(one)r=Math.max(r,3.85)+.3;
+    const kidD=[0,.3,.5,.7][u.kids]; const prefD=Math.max(kidD,(newly||u.first)?.2:0); r=Math.max(1.5,r-Math.min(prefD,u.kids>=3?.7:.5)); if(!capReg)r-=.2;
+    out.push({k:'didim',ok:true,ltv,cap,dti:D.dti,baseInc,r:r/100,note:one?'신혼 한 사람 소득 기준(금리 +0.3%p)':'',ltvLab:`LTV ${Math.round(ltv*100)}%`});
+  })();
+  // ② 신혼부부전용
+  (()=>{const N=R.newly;
+    if(!newly) return pushNo('newly','신혼(7년 안)만');
+    if(!u.first) return pushNo('newly','생애최초만');
+    if(u.own) return pushNo('newly','무주택만');
+    if(!u.small) return pushNo('newly','전용 85㎡ 넘음');
+    if(u.asset>R.assetMax) return pushNo('newly',`순자산 ${R.assetMax}억 넘음`);
+    if(inc>N.inc) return pushNo('newly',`부부 합산 ${inc.toLocaleString()}만 > ${N.inc.toLocaleString()}만`);
+    if(u.price>N.price) return pushNo('newly',`집값 ${N.price}억 넘음`);
+    const ltv=capReg?N.ltv.capital:N.ltv.local; let r=2.55+clamp(inc/8500,0,1)*1.3; r-= [0,.3,.5,.7][u.kids]; r=Math.max(1.5,r); if(!capReg)r-=.2;
+    out.push({k:'newly',ok:true,ltv,cap:N.cap,dti:N.dti,baseInc:inc,r:r/100,note:'금리는 2026.1 기준(확인 필요)',ltvLab:`LTV ${Math.round(ltv*100)}%`});
+  })();
+  // ③ 신생아특례
+  (()=>{const B=R.baby;
+    if(!u.baby) return pushNo('baby','최근 2년 내 출산 가구만');
+    if(u.own) return pushNo('baby','무주택만(1주택은 대환만)');
+    if(!u.small) return pushNo('baby','전용 85㎡ 넘음');
+    if(u.asset>R.assetMax) return pushNo('baby',`순자산 ${R.assetMax}억 넘음`);
+    const both=u.incA>0&&u.incB>0;
+    if(both){ if(inc>B.incBoth||u.incA>B.incEach||u.incB>B.incEach) return pushNo('baby','맞벌이 합산 2억 이하·각자 1.3억 이하'); }
+    else if(inc>B.incSingle) return pushNo('baby','연소득 1.3억 넘음');
+    if(u.price>B.price) return pushNo('baby',`집값 ${B.price}억 넘음`);
+    const ltv=(u.first&&!capReg)?B.ltv.firstLocal:B.ltv.base; let r=1.8+clamp(inc/20000,0,1)*2.7; if(!capReg)r-=.2; r=Math.max(1.2,r);
+    out.push({k:'baby',ok:true,ltv,cap:B.cap,dti:B.dti,baseInc:inc,r:r/100,note:'특례금리 5년(추가 출산 시 연장)',ltvLab:`LTV ${Math.round(ltv*100)}%`});
+  })();
+  // ④ 보금자리론
+  (()=>{const G=R.bogum;
+    if(u.price>G.price) return pushNo('bogum',`집값 ${G.price}억 넘음(시세·감정·매매가 모두)`);
+    let lim=G.inc.base; if(newly)lim=G.inc.newly; if(u.kids===1)lim=Math.max(lim,G.inc.kids1); if(u.kids>=2)lim=G.inc.kids2;
+    let baseInc=inc;
+    if(inc>lim){ if(newly&&u.incA<=G.newlyOne){baseInc=u.incA;} else return pushNo('bogum',`부부 합산 ${inc.toLocaleString()}만 > ${lim.toLocaleString()}만`); }
+    const rf=reg&&!u.first, ltv=rf?G.ltv.regNotFirst:G.ltv.base, dti=rf?G.dti.regNotFirst:G.dti.base, cap=u.first?G.cap.first:(u.kids>=2?G.cap.kids2:G.cap.base);
+    let r=G.rate*100+(reg?G.regAdd*100:0); let pref=0; if(newly&&inc<=7000)pref+=.3; if(u.kids===2)pref+=.5; if(u.kids>=3)pref+=.7; if(u.baby&&inc<=7000&&!(newly&&inc<=7000))pref+=.2; r-=Math.min(pref,1);
+    out.push({k:'bogum',ok:true,ltv,cap,dti,baseInc,r:r/100,note:u.own?'1주택은 3년 안 처분 조건':'고정금리(아낌e 30년 기준)',ltvLab:`LTV ${Math.round(ltv*100)}%`,term:Math.min(term,G.termMax)});
+  })();
+  // ⑤⑥ 은행 · 2금융
+  const stress=capReg?R.stress.capital:R.stress.local;
+  [['bank',R.bank.dsr,R.bank.rate],['bank2',R.bank2.dsr,R.bank2.rate]].forEach(([k,dsr,r])=>{
+    const seomin=!u.first&&!u.own&&inc<=R.seomin.inc&&u.price<=R.seomin.price;   // 서민·실수요자 규제지역 60% — 10.15 FAQ
+    const L=R.bankLTV, ltv=reg?(u.first?L.reg.first:(seomin?L.reg.seomin:L.reg.base)):(u.first?L.other.first:L.other.base);
+    const cap=regionCap(u.price,u);
+    out.push({k,ok:true,ltv,cap,dsr,baseInc:inc,r,stress,note:`스트레스 +${+(stress*100).toFixed(2)}%p`,ltvLab:`LTV ${Math.round(ltv*100)}%`,term:capReg?Math.min(term,R.termMaxCapital):term});
+  });
+  // 한도
+  out.forEach(p=>{ if(!p.ok)return;
+    const t=p.term||policyTerm; p.t=t;
+    const ltvAmt=p.ltv*u.price;
+    let incAmt; if(p.dsr) incAmt=pvY(p.baseInc*p.dsr-u.other,p.r+p.stress,t); else incAmt=pvY(p.baseInc*p.dti-u.other,p.r,t);
+    const v=Math.min(ltvAmt,p.cap,incAmt);
+    p.max=Math.max(0,v); p.by=v===ltvAmt?p.ltvLab:v===p.cap?`상품 한도 ${p.cap}억`:(p.dsr?`DSR ${p.dsr*100}%`:`DTI ${p.dti*100}%`);
+    if(typeof userRate!=='undefined'&&userRate[p.k]!=null)p.r=userRate[p.k]/100;
+  });
+  const fees=cost(u.price,u.first,!u.small);
+  const need=Math.max(0,u.price+fees-u.cash);
+  const ok=out.filter(p=>p.ok&&p.max>0);
+  const okB=u.noB2?ok.filter(p=>p.k!=='bank2'):ok;   // 2026-11-12 은행 기준(권장) : 2금융권은 최적 후보에서 뺌
+  const cover=okB.filter(p=>p.max>=need-1e-9).sort((a,b)=>a.r-b.r);
+  const best=cover[0]||okB.slice().sort((a,b)=>b.max-a.max||a.r-b.r)[0];
+  return {out,need,best,inc,fees};
+}
+function monthly(P,r,t,method){return method==='prin'?(P*1e4/(t*12)+P*1e4*r/12):pmt(P,r,t);}
+</script><script>(()=>{
+function won(v){v=Math.round(v*1e4);return v>=1e4?(Math.floor(v/1e4)+"억"+(v%1e4?" "+(v%1e4).toLocaleString()+"만":"")):v.toLocaleString()+"만"}
+const H=RULES.hold,$=i=>document.getElementById(i);
+function draw(){const p=+$("hp").value||0,rs=$("hres").checked,h=holdTax(p,rs),a=holdTax(p*.95,rs),b=holdTax(p*1.05,rs),fm=H.propFmvOne.find(([l])=>l===null||p<=l)[1];
+$("hr").innerHTML=`<div class=ap><b>1년 ${won(h.sum)}</b><small>공시가격 ${won(p)} · ${H.year}년 납세분 · ${rs?"실거주":"비거주"} · 공시가 ±5%면 ${won(a.sum)} ~ ${won(b.sum)}</small></div>
+<h3>재산세 <small>7월 · 9월 반씩</small></h3><dl class=al>
+<dt>재산세</dt><dd>${won(h.prop)}<small>과세표준 ${won(p*fm)} (공정시장가액비율 ${Math.round(fm*100)}%) · ${p<=H.propOneMax?"공시가 "+H.propOneMax+"억 이하 1주택 특례세율":"표준세율"}</small></dd>
+<dt>도시지역분</dt><dd>${won(h.city)}<small>과세표준의 0.14%</small></dd>
+<dt>지방교육세</dt><dd>${won(h.edu)}<small>재산세의 20%</small></dd></dl>
+<h3>종합부동산세 <small>12월</small></h3><dl class=al>
+<dt>종부세</dt><dd>${h.jong>0?won(h.jong):"없음"}<small>(공시가 − ${rs?H.jongDedRes:H.jongDed}억) × ${Math.round(H.jongFmv*100)}% 누진 0.5~3.5%, 재산세 겹친 몫 뺌</small></dd>
+<dt>농어촌특별세</dt><dd>${h.rural>0?won(h.rural):"없음"}<small>종부세의 20%</small></dd></dl>`}
+$("hp").addEventListener("input",()=>{$("hs").value="";draw()});$("hres").addEventListener("change",draw);
+$("hs").addEventListener("input",()=>{const v=+$("hs").value||0;if(v>0)$("hp").value=Math.round(v*H.pubRatio*100)/100;draw()});
+const m=location.hash.match(/^#p(\d+(?:\.\d+)?)$/);if(m)$("hp").value=m[1];
+$("hn").innerHTML="· 1세대 1주택만 계산 · 고령자 · 장기보유 세액공제(최대 80%)와 세부담 상한은 넣지 않음, 공제를 받으면 실제 종부세는 더 적음<br>· 종부세 : 2026.12.2 국회 통과 개정법 반영(실거주 공제 14억 · 비거주 12억 · 공정시장가액비율 70% · 세율 0.5~3.5%), 2026년 고지분은 옛 기준(12억 · 60% · 0.5~2.7%)<br>· 재산세 : 2027년 비율 · 특례세율은 아직 2026년 값(43~45% · 9억 이하 특례)<br>· 근거 : 지방세법 111조 · 112조 · 151조, 같은 법 시행령 109조, 종합부동산세법 8조 · 9조 · 참고용, 실제 고지서와 다를 수 있음";
+draw();
+})()</script></div></main>
+<footer><div class="wrap"><p class="warn">투자 권유가 아닌 정보 제공입니다. 가격 전망은 공공자료로 계산한 추정이며 오차가 큽니다. 매수 · 매도 판단은 본인 책임입니다.</p>
+<p>자료 : 한국부동산원 매매지수 · 단지정보 · 청약홈, 국토교통부 주택인허가 · 미분양, 통계청 인구 · 인구총조사 통근 · <a href="method.html">자세한 출처 · 기준일 · 산식</a></p>
+<p><a href="privacy.html">개인정보 처리방침</a> · <a href="terms.html">이용약관</a> · <a href="method.html">방법론</a> · <a href="faq.html">자주 묻는 질문</a> · <a href="https://blog.naver.com/zipsunbae" target="_blank" rel="noopener">블로그</a><a href="https://x.com/zipsunbae" target="_blank" rel="noopener">X</a><a href="https://kmong.com/@%EC%A7%91%EC%84%A0%EB%B0%B0" target="_blank" rel="noopener">크몽</a> · 집선배 ZipSunbae · 내집마련, 먼저 사 본 선배에게 물어보세요</p></div></footer>
+<nav class="tabbar" aria-label="아래 메뉴"><a href="index.html">홈</a><a href="movein/index.html">지도</a><a href="loan.html" class=on>내 예산</a><a href="market.html">시장</a><a href="guide.html">가이드북</a></nav></body></html>

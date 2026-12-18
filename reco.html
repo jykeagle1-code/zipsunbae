@@ -1,0 +1,284 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://dapi.kakao.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://*.kakao.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>내 조건 단지 추천 · 예산 · 직장 · 가족으로 고르는 수도권 아파트 | 집선배</title><meta name="description" content="가진 돈 · 소득 · 직장 역 · 가족 · 보고 있는 동네를 넣으면 살 수 있는 최대 집값과 출퇴근 시간 안의 수도권 단지를 환금성 · 10년 상승률 · 전고점 대비로 줄 세워 보여 줍니다(국토부 실거래 기준)"><meta property="og:title" content="내 조건 단지 추천 · 예산 · 직장 · 가족으로 고르는 수도권 아파트 | 집선배"><meta property="og:description" content="가진 돈 · 소득 · 직장 역 · 가족 · 보고 있는 동네를 넣으면 살 수 있는 최대 집값과 출퇴근 시간 안의 수도권 단지를 환금성 · 10년 상승률 · 전고점 대비로 줄 세워 보여 줍니다(국토부 실거래 기준)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"><link rel="icon" href="assets/logo.svg"></head><body>
+<header><div class="wrap"><a class="logo" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="10 14 180 180"><path d="M48 24H152A28 28 0 0 1 180 52V126A28 28 0 0 1 152 154H96L60 186V154H48A28 28 0 0 1 20 126V52A28 28 0 0 1 48 24Z" fill="#1F3F66"/><path d="M100 48 150 92H134V132H66V92H50Z" fill="#fff"/><rect x="90" y="100" width="20" height="32" rx="3" fill="#F08A3C"/></svg><span>집선배</span></a><nav><a href="movein/index.html">지도</a><a href="loan.html" class=on>내 예산</a><a href="market.html">시장</a><a href="guide.html">가이드북</a></nav></div></header>
+<main><div class="wrap"><div class="rc fin2">
+<section id="s1"><h1>내 조건 단지 추천</h1><div class="mem">돈 · 직장 · 가족 · 동네 네 가지로 살 수 있는 수도권 단지를 골라 드립니다 · 실거래 2026.12까지</div><form id="f" class="f2 card" autocomplete="off"><p class="sample" id="sampleNote">처음 값은 예시입니다. 내 조건으로 바꿔 보세요.</p>
+<h3 class="fg"><span class="step">1</span>돈</h3><div class="g3">
+<label>가진 돈(현금 · 예금)<span class="unit"><input id="cash" type="number" min="0" step="0.1" value="4"><span>억</span></span></label>
+<label>내 연소득<span class="unit"><input id="incA" type="number" min="0" step="100" value="6000"><span>만원</span></span></label>
+<label>배우자 연소득<span class="unit"><input id="incB" type="number" min="0" step="100" value="4000"><span>만원</span></span></label>
+<label>기존 대출 1년 갚는 돈<span class="unit"><input id="other" type="number" min="0" step="10" value="0"><span>만원</span></span></label>
+<label>내 나이<span class="unit"><input id="age" type="number" min="19" max="80" step="1" value="34"><span>세</span></span></label>
+<label>혼인<select id="marry"><option value="single">미혼</option><option value="new" selected>신혼(7년 안)</option><option value="married">기혼(7년 넘음)</option></select></label>
+</div><div class="chk"><label><input id="first" type="checkbox" checked>생애최초(부부 모두 집 가진 적 없음)</label><label><input id="baby" type="checkbox">최근 2년 안 출산</label></div>
+<h3 class="fg"><span class="step">2</span>직장</h3><div class="g3">
+<label>내 직장 가까운 역<input id="w1" type="text" list="stl" value="강남" placeholder="예 : 강남"></label>
+<label>배우자 직장 가까운 역(없으면 비움)<input id="w2" type="text" list="stl" value="" placeholder="예 : 여의도"></label>
+<label>출퇴근 최대(한쪽)<select id="cmax"><option value="40">40분</option><option value="50">50분</option><option value="60" selected>60분</option><option value="75">75분</option><option value="90">90분</option></select></label>
+</div><datalist id="stl"><option value="4.19민주묘지"><option value="CU"><option value="가능"><option value="가락시장"><option value="가산디지털단지"><option value="가양"><option value="가오리"><option value="가재울"><option value="가정"><option value="가정중앙시장"><option value="가좌"><option value="가천대"><option value="가평"><option value="간석"><option value="간석오거리"><option value="갈매"><option value="갈산"><option value="강남"><option value="강남구청"><option value="강남대"><option value="강동"><option value="강동구청"><option value="강매"><option value="강변"><option value="강일"><option value="강촌"><option value="개롱"><option value="개봉"><option value="개포동"><option value="개화"><option value="개화산"><option value="거여"><option value="건대입구"><option value="걸포북변"><option value="검단사거리"><option value="검단오류"><option value="검단호수공원"><option value="검바위"><option value="검암"><option value="경기광주"><option value="경기도청북부청사"><option value="경마공원"><option value="경복궁"><option value="경인교대입구"><option value="경전철의정부"><option value="경찰병원"><option value="계산"><option value="계양"><option value="고덕"><option value="고려대"><option value="고색"><option value="고속터미널"><option value="고잔"><option value="고진"><option value="고촌"><option value="곡산"><option value="곤제"><option value="곤지암"><option value="공덕"><option value="공릉"><option value="공항시장"><option value="공항화물청사"><option value="과천"><option value="관악"><option value="관악산"><option value="광교"><option value="광교중앙"><option value="광나루"><option value="광명"><option value="광명사거리"><option value="광운대"><option value="광화문"><option value="광흥창"><option value="교대"><option value="구래"><option value="구로"><option value="구로디지털단지"><option value="구룡"><option value="구리"><option value="구반포"><option value="구산"><option value="구성"><option value="구의"><option value="구일"><option value="구파발"><option value="국수"><option value="국제업무지구"><option value="국회의사당"><option value="군자"><option value="군포"><option value="굴봉산"><option value="굴포천"><option value="굽은다리"><option value="귤현"><option value="금곡"><option value="금릉"><option value="금정"><option value="금천구청"><option value="금촌"><option value="금호"><option value="기흥"><option value="길동"><option value="길음"><option value="김량장"><option value="김유정"><option value="김포공항"><option value="까치산"><option value="까치울"><option value="낙성대"><option value="남구로"><option value="남동구청"><option value="남동인더스파크"><option value="남부터미널"><option value="남성"><option value="남영"><option value="남위례"><option value="남춘천"><option value="남태령"><option value="남한산성입구"><option value="내방"><option value="노들"><option value="노량진"><option value="노원"><option value="녹번"><option value="녹사평"><option value="녹양"><option value="녹천"><option value="논현"><option value="능곡"><option value="다비치안경"><option value="다산"><option value="단대오거리"><option value="달미"><option value="달월"><option value="답십리"><option value="당곡"><option value="당산"><option value="당정"><option value="대곡"><option value="대공원"><option value="대림"><option value="대모산입구"><option value="대방"><option value="대성리"><option value="대야미"><option value="대청"><option value="대치"><option value="대화"><option value="대흥"><option value="덕계"><option value="덕소"><option value="덕정"><option value="도곡"><option value="도농"><option value="도림천"><option value="도봉"><option value="도봉산"><option value="도심"><option value="도원"><option value="도화"><option value="독립문"><option value="독바위"><option value="독산"><option value="독정"><option value="돌곶이"><option value="동구릉"><option value="동대문"><option value="동대문역사문화공원"><option value="동대입구"><option value="동두천"><option value="동두천중앙"><option value="동막"><option value="동묘앞"><option value="동백"><option value="동수"><option value="동암"><option value="동오"><option value="동인천"><option value="동작"><option value="동천"><option value="동춘"><option value="동탄"><option value="둔전"><option value="둔촌동"><option value="둔촌오륜"><option value="등촌"><option value="디지털미디어시티"><option value="뚝섬"><option value="마곡"><option value="마곡나루"><option value="마두"><option value="마들"><option value="마산"><option value="마석"><option value="마장"><option value="마전"><option value="마천"><option value="마포"><option value="마포구청"><option value="만수"><option value="망우"><option value="망원"><option value="망월사"><option value="망포"><option value="매교"><option value="매봉"><option value="매탄권선"><option value="먹골"><option value="메가MGC커피"><option value="면목"><option value="명동"><option value="명일"><option value="명지대"><option value="명학"><option value="모란"><option value="모래내시장"><option value="목동"><option value="몽촌토성"><option value="무악재"><option value="문래"><option value="문산"><option value="문정"><option value="문학경기장"><option value="미금"><option value="미사"><option value="미아"><option value="미아사거리"><option value="박촌"><option value="반월"><option value="반포"><option value="발곡"><option value="발산"><option value="방배"><option value="방이"><option value="방학"><option value="방화"><option value="백마"><option value="백석"><option value="백양리"><option value="백운"><option value="버티고개"><option value="범계"><option value="범골"><option value="별내"><option value="별내별가람"><option value="병점"><option value="보라매"><option value="보라매공원"><option value="보라매병원"><option value="보문"><option value="보산"><option value="보정"><option value="보평"><option value="복정"><option value="봉은사"><option value="봉천"><option value="봉화산"><option value="부개"><option value="부발"><option value="부천"><option value="부천시청"><option value="부천종합운동장"><option value="부평"><option value="부평구청"><option value="부평삼거리"><option value="부평시장"><option value="북한산보국문"><option value="북한산우이"><option value="불광"><option value="불암산"><option value="사가정"><option value="사당"><option value="사릉"><option value="사리"><option value="사우"><option value="사평"><option value="산곡"><option value="산본"><option value="산성"><option value="삼가"><option value="삼각지"><option value="삼동"><option value="삼산체육관"><option value="삼성"><option value="삼성중앙"><option value="삼송"><option value="삼양"><option value="삼양사거리"><option value="삼전"><option value="상갈"><option value="상계"><option value="상도"><option value="상동"><option value="상록수"><option value="상봉"><option value="상수"><option value="상왕십리"><option value="상월곡"><option value="상일동"><option value="상천"><option value="상현"><option value="새말"><option value="새절"><option value="샛강"><option value="샤브이야기"><option value="서강대"><option value="서대문"><option value="서동탄"><option value="서부여성회관"><option value="서빙고"><option value="서울"><option value="서울대벤처타운"><option value="서울대입구"><option value="서울숲"><option value="서울지방병무청"><option value="서원"><option value="서정리"><option value="서초"><option value="서해구청"><option value="서현"><option value="석계"><option value="석남"><option value="석바위시장"><option value="석수"><option value="석천사거리"><option value="석촌"><option value="석촌고분"><option value="선릉"><option value="선바위"><option value="선부"><option value="선유도"><option value="선정릉"><option value="선학"><option value="성균관대"><option value="성남"><option value="성복"><option value="성수"><option value="성신여대입구"><option value="성환"><option value="세류"><option value="세마"><option value="세종대왕릉"><option value="센트럴파크"><option value="소래포구"><option value="소사"><option value="소새울"><option value="소요산"><option value="솔밭공원"><option value="솔샘"><option value="송내"><option value="송도"><option value="송도달빛축제공원"><option value="송산"><option value="송정"><option value="송탄"><option value="송파"><option value="송파나루"><option value="수내"><option value="수락산"><option value="수리산"><option value="수색"><option value="수서"><option value="수원"><option value="수원시청"><option value="수유"><option value="수지구청"><option value="수진"><option value="숙대입구"><option value="숭실대입구"><option value="숭의"><option value="시민공원"><option value="시우"><option value="시청"><option value="시청.용인대"><option value="시흥능곡"><option value="시흥대야"><option value="시흥시청"><option value="신갈"><option value="신검단중앙"><option value="신금호"><option value="신길"><option value="신길온천"><option value="신내"><option value="신논현"><option value="신답"><option value="신당"><option value="신대방"><option value="신대방삼거리"><option value="신도림"><option value="신둔도예촌"><option value="신림"><option value="신목동"><option value="신반포"><option value="신방화"><option value="신사"><option value="신설동"><option value="신연수"><option value="신용산"><option value="신원"><option value="신이문"><option value="신정"><option value="신정네거리"><option value="신중동"><option value="신천"><option value="신촌"><option value="신촌기차역입구교차로"><option value="신포"><option value="신풍"><option value="신현"><option value="신흥"><option value="쌍문"><option value="아라"><option value="아시아드경기장"><option value="아신"><option value="아차산"><option value="아현"><option value="안국"><option value="안산"><option value="안암"><option value="안양"><option value="암사"><option value="암사역사공원"><option value="압구정"><option value="압구정로데오"><option value="애오개"><option value="야당"><option value="야목"><option value="야탑"><option value="약수"><option value="양수"><option value="양원"><option value="양재"><option value="양재시민의숲"><option value="양정"><option value="양주"><option value="양천구청"><option value="양천향교"><option value="양촌"><option value="양평"><option value="어룡"><option value="어린이대공원"><option value="어정"><option value="어천"><option value="언주"><option value="여의나루"><option value="여의도"><option value="여주"><option value="역곡"><option value="역삼"><option value="역촌"><option value="연수"><option value="연신내"><option value="연천"><option value="염창"><option value="영등포"><option value="영등포구청"><option value="영등포시장"><option value="영종"><option value="영통"><option value="예술회관"><option value="오금"><option value="오남"><option value="오류동"><option value="오리"><option value="오목교"><option value="오목천"><option value="오빈"><option value="오산"><option value="오산대"><option value="오이도"><option value="옥수"><option value="온수"><option value="올림픽공원"><option value="완정"><option value="왕길"><option value="왕십리"><option value="외대앞"><option value="용답"><option value="용두"><option value="용마산"><option value="용문"><option value="용산"><option value="용인중앙시장"><option value="우장산"><option value="운길산"><option value="운서"><option value="운양"><option value="운연"><option value="운정"><option value="운정중앙"><option value="운천"><option value="원당"><option value="원덕"><option value="원시"><option value="원인재"><option value="원종"><option value="원흥"><option value="월계"><option value="월곡"><option value="월곶"><option value="월드컵경기장"><option value="월롱"><option value="을지로3가"><option value="을지로4가"><option value="을지로입구"><option value="응봉"><option value="응암"><option value="의왕"><option value="의정부"><option value="의정부시청"><option value="의정부중앙"><option value="이대"><option value="이디야커피"><option value="이매"><option value="이수"><option value="이천"><option value="이촌"><option value="이태원"><option value="인덕원"><option value="인천"><option value="인천가좌"><option value="인천공항1터미널"><option value="인천공항2터미널"><option value="인천논현"><option value="인천대공원"><option value="인천대입구"><option value="인천시청"><option value="인천터미널"><option value="인하대"><option value="일산"><option value="일원"><option value="임진강"><option value="임학"><option value="자양"><option value="작전"><option value="잠실"><option value="잠실나루"><option value="잠실새내"><option value="잠원"><option value="장기"><option value="장승배기"><option value="장암"><option value="장자호수공원"><option value="장지"><option value="장한평"><option value="전곡"><option value="전광수커피"><option value="전대.에버랜드"><option value="정릉"><option value="정발산"><option value="정부과천청사"><option value="정왕"><option value="정자"><option value="제기동"><option value="제물포"><option value="종각"><option value="종로3가"><option value="종로5가"><option value="종합운동장"><option value="주안"><option value="주안국가산단"><option value="주엽"><option value="죽전"><option value="중계"><option value="중곡"><option value="중동"><option value="중랑"><option value="중앙"><option value="중앙보훈병원"><option value="중화"><option value="증미"><option value="증산"><option value="지석"><option value="지식정보단지"><option value="지축"><option value="지평"><option value="지행"><option value="진위"><option value="진접"><option value="창동"><option value="창신"><option value="천마산"><option value="천왕"><option value="천호"><option value="철산"><option value="청계산입구"><option value="청구"><option value="청담"><option value="청라국제도시"><option value="청량리"><option value="청명"><option value="청산"><option value="청평"><option value="초당"><option value="초지"><option value="총신대입구"><option value="춘의"><option value="춘천"><option value="충무로"><option value="충정로"><option value="캠퍼스타운"><option value="킨텍스"><option value="탄현"><option value="탑석"><option value="태릉입구"><option value="태평"><option value="테크노파크"><option value="퇴계원"><option value="투루카"><option value="투썸플레이스"><option value="파주"><option value="판교"><option value="팔당"><option value="평내호평"><option value="평촌"><option value="평택"><option value="평택지제"><option value="풍무"><option value="풍산"><option value="하계"><option value="하남검단산"><option value="하남시청"><option value="하남풍산"><option value="학동"><option value="학여울"><option value="한강진"><option value="한국항공대"><option value="한남"><option value="한대앞"><option value="한성대입구"><option value="한성백제"><option value="한양대"><option value="한티"><option value="합정"><option value="행당"><option value="행신"><option value="혜화"><option value="호구포"><option value="홍대입구"><option value="홍제"><option value="화계"><option value="화곡"><option value="화랑대"><option value="화서"><option value="화정"><option value="회기"><option value="회룡"><option value="회현"><option value="효자"><option value="효창공원앞"><option value="흑석"><option value="흥선"></datalist>
+<h3 class="fg"><span class="step">3</span>가족 · 집</h3><div class="g3">
+<label>자녀 수<select id="kids"><option value="0" selected>0명</option><option value="1">1명</option><option value="2">2명</option><option value="3">3명 이상</option></select></label>
+<label>평형<select id="sz"><option value="0">20평대 초반(전용 60㎡ 이하)</option><option value="1" selected>30평대(전용 60~85㎡)</option><option value="2">넓은 집(전용 85㎡ 초과)</option><option value="a">상관없음</option></select></label>
+<label>연식<select id="age2"><option value="99" selected>상관없음</option><option value="10">10년 안</option><option value="20">20년 안</option><option value="30">30년 안</option></select></label>
+</div><div class="chk"><label><input id="walk" type="checkbox">역 걸어서 10분 안</label><label><input id="park" type="checkbox">주차 세대당 1대 이상</label><label><input id="stair" type="checkbox">계단식</label></div>
+<h3 class="fg"><span class="step">4</span>보고 있는 동네(없으면 비움)</h3>
+<label>구 · 시 · 동 이름(쉼표로 여러 곳)<input id="area" type="text" value="" placeholder="예 : 수지, 분당, 광교"></label>
+<p class="hint">넣은 값은 이 화면 안에서만 계산하고 어디에도 보내지 않습니다.</p></form>
+<button type="button" class="go" id="go">단지 찾기</button></section>
+<section id="s2" hidden><div class="topb"><button type="button" class="back" id="back">← 조건 바꾸기</button><span id="sum"></span></div>
+<section class="ans" id="ans" aria-live="polite"></section>
+<div class="srt" id="srt" role="group" aria-label="정렬"><button type="button" data-s="score" class="on">종합</button><button type="button" data-s="cm">출퇴근 짧은 순</button><button type="button" data-s="turn">환금성</button><button type="button" data-s="cagr">10년 상승률</button><button type="button" data-s="peak">전고점 대비 낮은 순</button><button type="button" data-s="price">값 낮은 순</button></div>
+<div class="rl" id="rl"></div><button type="button" class="more" id="more" hidden>더 보기</button>
+<ul class="rnote card">
+<li>지금 값 : 국토부 실거래 최근 3개월 중위(3층 이상 우선) · 3개월 거래가 없으면 최근 1년 중위('1년' 표시) · 지금 나와 있는 매물 값이 아님</li>
+<li>살 수 있는 최대 집값 : <a href="loan.html">내 조건에 맞는 집값 범위 계산기</a>와 같은 규칙(2026 대출 규칙 · 취득세 · 중개 · 등기 포함) · 규제지역 · 비규제를 단지마다 따로 적용</li>
+<li>출퇴근 : 단지에서 가까운 역까지 걸어서(직선 × 1.3 · 시속 4.5km) + 지하철 · GTX · SRT 어림(첫 기다림 4분 · 갈아타기 5분) · 역이 1.5km 넘게 멀면 버스 어림 · 시간표 · 급행 · 막히는 길은 넣지 않아 실제와 10분 안팎 다를 수 있음 · 직장 역에서 사무실까지 걷는 시간 빠짐</li>
+<li>환금성 : 최근 1년 거래 수 ÷ 세대수 × 100 · 상위 % 는 수도권 100세대 이상 단지 가운데 순위</li>
+<li>10년 상승률 : 2016년 중위 → 최근 1년 중위 연평균 · 상위 % 는 같은 평형대 가운데 순위 · 전고점 : 분기 중위(2건 이상) 가운데 가장 높은 값</li>
+<li>종합 순위 : 출퇴근 30 · 10년 상승률 25 · 환금성 20 · 단지 규모 15(1,000세대↑ 가장 높음) · 연식 10 비중 · 정답이 아니라 고르는 출발점</li>
+<li>자료 : 국토교통부 실거래가 · K-apt 공동주택 관리정보(주차 · 복도/계단) · 브이월드 역 위치 · 철도 선형 © OpenStreetMap 기여자</li></ul></section></div>
+<script src="data/reco.js"></script>
+<script>const RULES={
+ "_설명": "집선배 대출 · 취득 비용 규칙 한 곳(2026-12-03 저자 '계산통일'). 사이트 계산기(finder_engine.js · loan.html)와 가이드북(guide_front.py, home_calc.py)이 모두 이 파일을 읽음. 소득 단위 만원, 집값 · 금액 단위 억",
+ "기준": "2026-12-03 · 금융위 6.27 · 9.7 · 10.15, 주택도시기금 · 주택금융공사 안내 2026, 은행연합회 2026.9 5대 은행 평균",
+ "bank": {"rate": 0.05, "dsr": 0.4},
+ "bank2": {"rate": 0.058, "dsr": 0.5},
+ "stress": {"capital": 0.03, "local": 0.0075},
+ "regCap": {"tiers": [[15, 6], [25, 4]], "top": 2, "_적용": "수도권 · 규제지역(시가 15억↓ 6억 · 25억↓ 4억 · 그 위 2억), 그 외 지역은 상한 없음"},
+ "bankLTV": {"reg": {"first": 0.7, "seomin": 0.6, "base": 0.4}, "other": {"first": 0.8, "base": 0.7}},
+ "seomin": {"inc": 9000, "price": 8},
+ "termMaxCapital": 30,
+ "assetMax": 5.11,
+ "didim": {"inc": {"base": 6000, "firstOrKids2": 7000, "newly": 8500}, "newlyOne": 6000,
+           "price": {"base": 5, "newlyOrKids2": 6, "singleHead": 3},
+           "cap": {"base": 2, "first": 2.4, "newlyOrKids2": 3.2, "singleHead": 1.5, "singleHeadFirst": 2},
+           "ltv": {"base": 0.7, "firstLocal": 0.8}, "dti": 0.6},
+ "newly": {"inc": 8500, "price": 6, "cap": 3.2, "ltv": {"capital": 0.7, "local": 0.8}, "dti": 0.6},
+ "baby": {"incSingle": 13000, "incBoth": 20000, "incEach": 13000, "price": 9, "cap": 4, "ltv": {"base": 0.7, "firstLocal": 0.8}, "dti": 0.6},
+ "bogum": {"price": 6, "inc": {"base": 7000, "newly": 8500, "kids1": 9000, "kids2": 10000}, "newlyOne": 7000,
+           "ltv": {"regNotFirst": 0.6, "base": 0.7}, "dti": {"regNotFirst": 0.5, "base": 0.6},
+           "cap": {"base": 3.6, "first": 4.2, "kids2": 4}, "rate": 0.051, "regAdd": 0.002, "termMax": 50},
+ "cost": {
+   "acq": {"low": 6, "high": 9, "lowRate": 0.01, "highRate": 0.03, "eduMult": 1.1, "rateRound": 4, "_세율": "6~9억 세율은 소수 넷째 자리까지 반올림(위택스 미리계산과 같음, 7억 1.67%)"},
+   "rural": {"areaOver": 85, "rate": 0.002, "reliefRate": 0.2, "_감면분": "85㎡ 초과는 감면받은 취득세의 20%를 농특세로 냄(농특세법 5조 1항 1호), 85㎡ 이하는 서민주택이라 비과세(4조 9호)"},
+   "firstRelief": {"amount": 0.02, "priceMax": 12, "_교육세": "감면율만큼 지방교육세도 줄어듦(지방세법 151조 1항 1호 다목), 2028.12.31까지"},
+   "broker": [[0.5, 0.006, 0.0025], [2, 0.005, 0.008], [9, 0.004, null], [12, 0.005, null], [15, 0.006, null], [null, 0.007, null]],
+   "brokerVAT": 1.1,
+   "registry": {"pubRatio": 0.69, "bond": [[0.2, 0], [0.5, 0.013], [1, 0.019], [1.6, 0.021], [2.6, 0.023], [6, 0.026], [null, 0.031]],
+                "discount": 0.1315, "discountDay": "2026-12-18", "stamp": [[1, 0], [10, 0.0015], [null, 0.0035]], "fee": 0.00015, "scrivener": 0.006,
+                "_설명": "국민주택채권 : 시가표준액(공시가, 시세의 약 69%) 구간별 매입률(서울 · 광역시, 주택도시기금법 시행령 별표) × 즉시 매도 할인율(우리은행 고시) + 인지세(주택 1억 이하 없음 · 10억 이하 15만 · 넘으면 35만) + 등기신청수수료 1.5만 + 법무사 보수 어림 60만(부가세 포함, 견적마다 다름)"}
+ },
+ "regAreas": ["서울", "과천시", "광명시", "성남시 분당구", "성남시 수정구", "성남시 중원구", "수원시 영통구", "수원시 장안구", "수원시 팔달구", "안양시 동안구", "용인시 수지구", "의왕시", "하남시", "화성시 동탄구", "용인시 기흥구", "구리시"],
+ "_regAreas": "규제지역(조정대상 · 투기과열) : 10.15 서울 25개 구 · 경기 12곳 + 6.30 화성 동탄구 · 용인 기흥구 · 구리시",
+ "hold": {"year": 2027, "pubRatio": 0.69,
+   "propFmvOne": [[3, 0.43], [6, 0.44], [null, 0.45]], "propFmv": 0.6, "propOneMax": 9,
+   "propOne": [[0.6, 0.0005], [1.5, 0.001], [3, 0.002], [null, 0.0035]],
+   "propStd": [[0.6, 0.001], [1.5, 0.0015], [3, 0.0025], [null, 0.004]],
+   "city": 0.0014, "propEdu": 0.2,
+   "jongDedRes": 14, "jongDed": 12, "jongFmv": 0.7, "jong": [[3, 0.005], [6, 0.007], [12, 0.013], [25, 0.015], [50, 0.02], [94, 0.027], [null, 0.035]], "jongRural": 0.2,
+   "_설명": "1세대 1주택 기준(2027년 납세분, 과세기준일 2027.6.1) : 재산세 = 공시가 × 공정시장가액비율(3억 이하 43% · 6억 이하 44% · 넘으면 45%) 누진, 공시가 9억 이하는 특례세율 · 도시지역분 0.14% · 지방교육세 20% / 종부세 = (공시가 − 실거주 14억 · 비거주 12억) × 70% 누진 0.5~3.5% − 재산세 겹친 몫 + 농특세 20% · 고령 · 장기보유 공제와 세부담 상한(150%)은 넣지 않음",
+   "_개정": "종합부동산세법 개정 2026.12.2 국회 본회의 통과(정부안대로) : 1주택 공제 실거주 14억 · 비거주 12억(2027년분부터), 공정시장가액비율 하한 60→70%, 2주택 이하 세율 6억 넘는 구간 인상(1.0~2.7 → 1.3~3.5%), 2028년분부터 주택 수 구분 없는 단일 세율 0.5~5.0%",
+   "_재산세": "2027년 재산세 공정시장가액비율(43~45%)과 9억 이하 1주택 특례세율은 2026년 값을 그대로 둠, 지방세법 · 시행령 연말 개정 뒤 확인",
+   "_2026": {"jongDed": 12, "jongFmv": 0.6, "jong": [[3, 0.005], [6, 0.007], [12, 0.01], [25, 0.013], [50, 0.015], [94, 0.02], [null, 0.027]]}}
+}
+;
+/* 상품 찾기 계산 엔진 : 2026-10-29 '나에게 맞는 대출 찾기'(claude.ai/artifact/PUK15SmVVvJx4qQxwcPEjt)의 계산 그대로 · 2026-11-12 사이트 '내 조건에 맞는 집값 범위 계산기' · '갈아타기 자금 계획'이 같이 씀 */
+const PROD=[
+ {k:'didim',n:'내집마련 디딤돌',o:'주택도시기금',c:'--c-didim'},
+ {k:'newly',n:'신혼부부전용 구입',o:'주택도시기금',c:'--c-newly'},
+ {k:'baby',n:'신생아특례 디딤돌',o:'주택도시기금',c:'--c-baby'},
+ {k:'bogum',n:'보금자리론',o:'주택금융공사',c:'--c-bogum'},
+ {k:'bank',n:'은행 주담대',o:'DSR 40%',c:'--c-bank'},
+ {k:'bank2',n:'2금융 주담대',o:'DSR 50% · 보험·상호금융',c:'--c-bank2'}];
+const userRate={};const $=id=>document.getElementById(id);
+// 월 원리금균등 상환액(원금 P 억, 연이율 r, n년) → 만원
+const pmt=(P,r,n)=>{const i=r/12,m=n*12;return i===0?P*1e4/m:P*1e4*i/(1-Math.pow(1+i,-m));};
+// 1년 상환 가능액(만원) → 원금(억)
+const pvY=(payY,r,n)=>{if(payY<=0)return 0;const i=r/12,m=n*12,p=payY/12;return p*(1-Math.pow(1+i,-m))/i/1e4;};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const fmt=(x,d=1)=>(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);
+// 2026-12-03 저자 '계산통일' : 숫자는 모두 RULES(05_사이클측정봇/대출한도/home_rules.json, 빌드 때 앞에 넣음)에서 — 가이드북 home_calc.py 와 같은 식
+// 취득세(지방교육세 포함) · 85㎡ 초과 농어촌특별세 · 생애최초 감면 / 중개 = 법정 상한 요율(부가세 포함) / 등기 = 법무사 · 채권 할인 등
+// 12-03 검산 : 6~9억 세율 소수 넷째 자리 반올림(위택스와 같음) · 생애최초 감면은 지방교육세도 같은 비율로 · 85㎡ 초과는 감면분의 20% 농특세
+function acqTax(price,first,big){const A=RULES.cost.acq,F=RULES.cost.firstRelief,U=RULES.cost.rural;let r=price<=A.low?A.lowRate:price<=A.high?A.lowRate+(price-A.low)/(A.high-A.low)*(A.highRate-A.lowRate):A.highRate;r=Math.round(r*10**A.rateRound)/10**A.rateRound;const T=price*r,rel=(first&&price<=F.priceMax)?Math.min(T,F.amount):0;let tax=(T-rel)*A.eduMult;if(big)tax+=price*U.rate+rel*U.reliefRate;return tax}
+function brokFee(price){for(const [lim,r,cap] of RULES.cost.broker){if(lim===null||price<lim){let f=price*r;if(cap!==null)f=Math.min(f,cap);return f*RULES.cost.brokerVAT}}}
+// 등기 : 국민주택채권 할인료(공시가 구간 매입률 × 할인율) + 인지세 + 수수료 + 법무사 어림
+function regFee(price,pubIn){const G=RULES.cost.registry,pub=pubIn>0?pubIn:price*G.pubRatio,br=G.bond.find(([l])=>l===null||pub<l)[1],st=G.stamp.find(([l])=>l===null||price<=l)[1];return pub*br*G.discount+st+G.fee+G.scrivener}
+// 12-03 2차 : 1세대 1주택 보유세(home_calc.hold_tax 와 같은 식)
+function prog(b,br){let t=0,lo=0;for(const [hi,r] of br){const top=hi===null?b:Math.min(b,hi);if(top>lo)t+=(top-lo)*r;if(hi===null||b<=hi)break;lo=hi}return t}
+function holdTax(pub,res=true){const H=RULES.hold,fm=H.propFmvOne.find(([l])=>l===null||pub<=l)[1],base=pub*fm,prop=prog(base,pub<=H.propOneMax?H.propOne:H.propStd),city=base*H.city,edu=prop*H.propEdu,bj=Math.max(0,(pub-(res?H.jongDedRes:H.jongDed))*H.jongFmv);let jong=0;if(bj>0)jong=Math.max(0,prog(bj,H.jong)-Math.min(prop,bj*fm*H.propStd[H.propStd.length-1][1]));const rural=jong*H.jongRural;return {prop,city,edu,jong,rural,sum:prop+city+edu+jong+rural}}
+function isReg(gu){return RULES.regAreas.some(a=>a==='서울'?gu.startsWith('서울'):gu===a)}
+function cost(price,first,big){return acqTax(price,first,big)+brokFee(price)+regFee(price)}
+function regionCap(price,u){const C=RULES.regCap;if(u.region==='local')return 1e9;for(const [lim,c] of C.tiers)if(price<=lim)return c;return C.top}
+function calc(u){
+  const R=RULES, inc=u.incA+u.incB, newly=u.marry==='new', reg=u.region==='reg', capReg=u.region!=='local', term=u.term;
+  const policyTerm=Math.min(term,R.termMaxCapital), hasSpouse=u.marry!=='single';
+  const singleHead=!hasSpouse;
+  const out=[];
+  const pushNo=(k,why)=>out.push({k,ok:false,why});
+  // ① 디딤돌
+  (()=>{const D=R.didim;
+    if(u.own) return pushNo('didim','무주택 세대주만');
+    if(singleHead&&u.age<30) return pushNo('didim','30세 미만 단독세대주는 부양 6개월 있어야(확인 필요)');
+    if(!u.small) return pushNo('didim','전용 85㎡ 넘음');
+    if(u.asset>R.assetMax) return pushNo('didim',`순자산 ${R.assetMax}억 넘음`);
+    let lim=u.first||u.kids>=2?D.inc.firstOrKids2:D.inc.base; if(newly)lim=D.inc.newly;
+    let baseInc=inc, one=false;
+    if(inc>lim){ if(newly&&u.incA<=D.newlyOne){baseInc=u.incA;one=true;} else return pushNo('didim',`부부 합산 ${inc.toLocaleString()}만 > ${lim.toLocaleString()}만`); }
+    let pmax=(newly||u.kids>=2)?D.price.newlyOrKids2:D.price.base, cap=(newly||u.kids>=2)?D.cap.newlyOrKids2:(u.first?D.cap.first:D.cap.base);
+    if(singleHead&&u.age>=30){pmax=D.price.singleHead;cap=u.first?D.cap.singleHeadFirst:D.cap.singleHead;}
+    if(u.price>pmax) return pushNo('didim',`집값 ${pmax}억 넘음`);
+    const ltv=(u.first&&!capReg)?D.ltv.firstLocal:D.ltv.base;
+    let r=2.85+clamp(baseInc/8500,0,1)*1.3; if(one)r=Math.max(r,3.85)+.3;
+    const kidD=[0,.3,.5,.7][u.kids]; const prefD=Math.max(kidD,(newly||u.first)?.2:0); r=Math.max(1.5,r-Math.min(prefD,u.kids>=3?.7:.5)); if(!capReg)r-=.2;
+    out.push({k:'didim',ok:true,ltv,cap,dti:D.dti,baseInc,r:r/100,note:one?'신혼 한 사람 소득 기준(금리 +0.3%p)':'',ltvLab:`LTV ${Math.round(ltv*100)}%`});
+  })();
+  // ② 신혼부부전용
+  (()=>{const N=R.newly;
+    if(!newly) return pushNo('newly','신혼(7년 안)만');
+    if(!u.first) return pushNo('newly','생애최초만');
+    if(u.own) return pushNo('newly','무주택만');
+    if(!u.small) return pushNo('newly','전용 85㎡ 넘음');
+    if(u.asset>R.assetMax) return pushNo('newly',`순자산 ${R.assetMax}억 넘음`);
+    if(inc>N.inc) return pushNo('newly',`부부 합산 ${inc.toLocaleString()}만 > ${N.inc.toLocaleString()}만`);
+    if(u.price>N.price) return pushNo('newly',`집값 ${N.price}억 넘음`);
+    const ltv=capReg?N.ltv.capital:N.ltv.local; let r=2.55+clamp(inc/8500,0,1)*1.3; r-= [0,.3,.5,.7][u.kids]; r=Math.max(1.5,r); if(!capReg)r-=.2;
+    out.push({k:'newly',ok:true,ltv,cap:N.cap,dti:N.dti,baseInc:inc,r:r/100,note:'금리는 2026.1 기준(확인 필요)',ltvLab:`LTV ${Math.round(ltv*100)}%`});
+  })();
+  // ③ 신생아특례
+  (()=>{const B=R.baby;
+    if(!u.baby) return pushNo('baby','최근 2년 내 출산 가구만');
+    if(u.own) return pushNo('baby','무주택만(1주택은 대환만)');
+    if(!u.small) return pushNo('baby','전용 85㎡ 넘음');
+    if(u.asset>R.assetMax) return pushNo('baby',`순자산 ${R.assetMax}억 넘음`);
+    const both=u.incA>0&&u.incB>0;
+    if(both){ if(inc>B.incBoth||u.incA>B.incEach||u.incB>B.incEach) return pushNo('baby','맞벌이 합산 2억 이하·각자 1.3억 이하'); }
+    else if(inc>B.incSingle) return pushNo('baby','연소득 1.3억 넘음');
+    if(u.price>B.price) return pushNo('baby',`집값 ${B.price}억 넘음`);
+    const ltv=(u.first&&!capReg)?B.ltv.firstLocal:B.ltv.base; let r=1.8+clamp(inc/20000,0,1)*2.7; if(!capReg)r-=.2; r=Math.max(1.2,r);
+    out.push({k:'baby',ok:true,ltv,cap:B.cap,dti:B.dti,baseInc:inc,r:r/100,note:'특례금리 5년(추가 출산 시 연장)',ltvLab:`LTV ${Math.round(ltv*100)}%`});
+  })();
+  // ④ 보금자리론
+  (()=>{const G=R.bogum;
+    if(u.price>G.price) return pushNo('bogum',`집값 ${G.price}억 넘음(시세·감정·매매가 모두)`);
+    let lim=G.inc.base; if(newly)lim=G.inc.newly; if(u.kids===1)lim=Math.max(lim,G.inc.kids1); if(u.kids>=2)lim=G.inc.kids2;
+    let baseInc=inc;
+    if(inc>lim){ if(newly&&u.incA<=G.newlyOne){baseInc=u.incA;} else return pushNo('bogum',`부부 합산 ${inc.toLocaleString()}만 > ${lim.toLocaleString()}만`); }
+    const rf=reg&&!u.first, ltv=rf?G.ltv.regNotFirst:G.ltv.base, dti=rf?G.dti.regNotFirst:G.dti.base, cap=u.first?G.cap.first:(u.kids>=2?G.cap.kids2:G.cap.base);
+    let r=G.rate*100+(reg?G.regAdd*100:0); let pref=0; if(newly&&inc<=7000)pref+=.3; if(u.kids===2)pref+=.5; if(u.kids>=3)pref+=.7; if(u.baby&&inc<=7000&&!(newly&&inc<=7000))pref+=.2; r-=Math.min(pref,1);
+    out.push({k:'bogum',ok:true,ltv,cap,dti,baseInc,r:r/100,note:u.own?'1주택은 3년 안 처분 조건':'고정금리(아낌e 30년 기준)',ltvLab:`LTV ${Math.round(ltv*100)}%`,term:Math.min(term,G.termMax)});
+  })();
+  // ⑤⑥ 은행 · 2금융
+  const stress=capReg?R.stress.capital:R.stress.local;
+  [['bank',R.bank.dsr,R.bank.rate],['bank2',R.bank2.dsr,R.bank2.rate]].forEach(([k,dsr,r])=>{
+    const seomin=!u.first&&!u.own&&inc<=R.seomin.inc&&u.price<=R.seomin.price;   // 서민·실수요자 규제지역 60% — 10.15 FAQ
+    const L=R.bankLTV, ltv=reg?(u.first?L.reg.first:(seomin?L.reg.seomin:L.reg.base)):(u.first?L.other.first:L.other.base);
+    const cap=regionCap(u.price,u);
+    out.push({k,ok:true,ltv,cap,dsr,baseInc:inc,r,stress,note:`스트레스 +${+(stress*100).toFixed(2)}%p`,ltvLab:`LTV ${Math.round(ltv*100)}%`,term:capReg?Math.min(term,R.termMaxCapital):term});
+  });
+  // 한도
+  out.forEach(p=>{ if(!p.ok)return;
+    const t=p.term||policyTerm; p.t=t;
+    const ltvAmt=p.ltv*u.price;
+    let incAmt; if(p.dsr) incAmt=pvY(p.baseInc*p.dsr-u.other,p.r+p.stress,t); else incAmt=pvY(p.baseInc*p.dti-u.other,p.r,t);
+    const v=Math.min(ltvAmt,p.cap,incAmt);
+    p.max=Math.max(0,v); p.by=v===ltvAmt?p.ltvLab:v===p.cap?`상품 한도 ${p.cap}억`:(p.dsr?`DSR ${p.dsr*100}%`:`DTI ${p.dti*100}%`);
+    if(typeof userRate!=='undefined'&&userRate[p.k]!=null)p.r=userRate[p.k]/100;
+  });
+  const fees=cost(u.price,u.first,!u.small);
+  const need=Math.max(0,u.price+fees-u.cash);
+  const ok=out.filter(p=>p.ok&&p.max>0);
+  const okB=u.noB2?ok.filter(p=>p.k!=='bank2'):ok;   // 2026-11-12 은행 기준(권장) : 2금융권은 최적 후보에서 뺌
+  const cover=okB.filter(p=>p.max>=need-1e-9).sort((a,b)=>a.r-b.r);
+  const best=cover[0]||okB.slice().sort((a,b)=>b.max-a.max||a.r-b.r)[0];
+  return {out,need,best,inc,fees};
+}
+function monthly(P,r,t,method){return method==='prin'?(P*1e4/(t*12)+P*1e4*r/12):pmt(P,r,t);}
+
+const M=Object.fromEntries(PROD.map(p=>[p.k,p]));
+const NAME={didim:'내집마련 디딤돌',newly:'신혼부부전용 구입',baby:'신생아특례 디딤돌',bogum:'보금자리론',bank:'은행',bank2:'2금융권'};
+const SUBN={bank2:'보험 · 상호금융'};   // 2026-11-12 저자 : 이름은 2금융권, 보험 · 상호금융은 아래 작은 글씨
+const NM=k=>NAME[k]+(SUBN[k]?`<small class="ns">${SUBN[k]}</small>`:'');
+const RGN={reg:'규제지역',cap:'수도권 비규제',local:'그 외 지역'};
+const feas=(u,p)=>{const R=calc(Object.assign({},u,{price:p}));return R.best&&R.best.max>=R.need-1e-9};
+function maxPrice(u){let lo=0,hi=60;if(!feas(u,.5))return 0;for(let i=0;i<40;i++){const m=(lo+hi)/2;feas(u,m)?lo=m:hi=m}return Math.floor(lo*10)/10}
+const POL={didim:1,newly:1,baby:1,bogum:1};
+function bigCard(p,m,R,u,isB){const loan=Math.min(p.max,R.need);return `<article class="pc2"><div class="hd"><span class="dot" style="background:var(${m.c})"></span><h3>${NM(m.k)}</h3><span class="pl ${isB?'b':'y'}">${isB?'추천':(POL[m.k]?'정책 상품':'가능')}</span></div>
+ <div class="amt">${fmt(p.max,2)}억<small>최대 · ${p.by}</small></div><dl class="facts"><dt>내가 준비할 돈(최대로 빌리면)</dt><dd>${fmt(u.price+R.fees-p.max,2)}억</dd><dt>매달(${fmt(loan,1)}억이면)</dt><dd>${Math.round(monthly(loan,p.r,p.t,u.method)).toLocaleString()}만 원</dd></dl>
+ <label class="rate">금리<input type="number" step="0.05" min="0.5" max="15" data-k="${p.k}" value="${fmt(p.r*100,2)}">% · ${p.t}년</label><p class="why ok">${m.o}${p.note?' · '+p.note:''}</p></article>`}
+function cards(R,u){const b=R.best;const ok=R.out.filter(p=>p.ok&&p.max>0);   // 2026-11-12 저자 : 가능한 상품 2개만 크게(정책 상품 먼저) · 나머지 가능 · 대상 아님은 작게
+ ok.sort((x,y)=>(b&&y.k===b.k)-(b&&x.k===b.k)||(POL[y.k]?1:0)-(POL[x.k]?1:0)||x.r-y.r);
+ const big=ok.filter(p=>!(b&&p.k===b.k)).slice(0,1),rest=ok.filter(p=>!(b&&p.k===b.k)).slice(1),   // 2026-11-12 저자 '남색이 제일 눈에 띔' : 추천은 맨 위 남색 상자, 흰 큰 카드는 다음 1개
+no=R.out.filter(p=>!p.ok||p.max<=0);
+ let h='';$('bigone').innerHTML=big.map(p=>bigCard(p,M[p.k],R,u,false)).join('');   // 2026-11-12 저자 '폭을 절반으로' : 남색 상자 옆에 나란히
+ const sc=(p,ok)=>`<article class="sc ${ok?'':'off'}"><div class="hd"><span class="dot" style="background:var(${M[p.k].c})"></span><h4>${NM(p.k)}</h4></div>`+(ok?`<div class="sa">${fmt(p.max,2)}억</div><div class="sw">${fmt(p.r*100,2)}% · 매달 ${Math.round(monthly(Math.min(p.max,R.need),p.r,p.t,u.method)).toLocaleString()}만</div><span class="pl y">가능</span>`:`<div class="sw">${p.why||'한도 없음'}</div><span class="pl n">대상 아님</span>`)+`</article>`;   // 2026-11-12 저자 : 작은 카드(큰 카드의 1/4)
+ if(rest.length||no.length)h+=`<div class="cards4">${rest.map(p=>sc(p,true)).join('')}${no.map(p=>sc(p,false)).join('')}</div>`;
+ return h}
+function payTable(R,u){const b=R.best;if(!b)return '';const loan=Math.min(b.max,R.need),rs=[];for(let d=-1.5;d<=1.51;d+=.5)rs.push(Math.round((b.r*100+d)*100)/100);
+ return `<h3>금리가 바뀌면 매달 · ${fmt(loan,2)}억 · ${b.t}년</h3><div class="tblw"><table class="pt"><thead><tr><th>금리</th>${rs.map(r=>`<th>${fmt(r,2)}%</th>`).join('')}</tr></thead><tbody><tr class="me"><td>매달</td>${rs.map(r=>`<td>${r>0?Math.round(monthly(loan,r/100,b.t,u.method)).toLocaleString()+'만':'-'}</td>`).join('')}</tr><tr><td>이자 합계</td>${rs.map(r=>`<td>${r>0?fmt(monthly(loan,r/100,b.t,'ann')*b.t*12/1e4-loan,2)+'억':'-'}</td>`).join('')}</tr><tr><td>연소득 대비</td>${rs.map(r=>`<td>${r>0&&R.inc?fmt(monthly(loan,r/100,b.t,u.method)*12/R.inc*100,0)+'%':'-'}</td>`).join('')}</tr></tbody></table></div>`}
+function bindRate(render){document.getElementById('cards').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const v=parseFloat(e.target.value);if(v>0){userRate[k]=v;const pos=e.target.selectionStart;render();const el=document.querySelector(`input[data-k="${k}"]`);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(_){}}}})}
+const DY={credit:5,car:5,student:10,mort:30,jeonse:0};
+const DEBT=i=>{const y=DY[$('dtype'+i).value];const a=+$('damt'+i).value||0,r=(+$('drate'+i).value||0)/1200;if(!y||!a)return 0;const n=y*12;return (r?a*r/(1-Math.pow(1+r,-n)):a/n)*12};
+const OTHER=()=>{if(!$('dtype'))return +$('other').value||0;return Math.round(DEBT('')+($('d2').hidden?0:DEBT('2')))};
+const ON=k=>{const e=$(k);return e.type==='checkbox'?e.checked:e.value==='1'};
+const base=()=>({region:$('region').value,small:ON('small'),incA:+$('incA').value||0,incB:+$('incB').value||0,asset:+$('asset').value||0,other:OTHER(),marry:$('marry').value,kids:+$('kids').value,age:+$('age').value||0,baby:ON('baby'),term:+$('term').value,method:$('method').value});
+
+const R=window.RECO,ST=R.st;let SORT='score',SHOW=20,LAST=null;
+const VAL=id=>$(id).value.trim();
+// 지하철 그물 : 직장 역 → 모든 역 시간(분)
+const ADJ=(()=>{const a=ST.map(()=>[]);for(const [i,j,w] of R.ed){a[i].push([j,w]);a[j].push([i,w])}const by={};ST.forEach((s,i)=>(by[s[0]]=by[s[0]]||[]).push(i));for(const n in by)for(const x of by[n])for(const y of by[n])if(x!==y)a[x].push([y,5]);return {a,by}})();
+function fromSt(name){const D=new Float64Array(ST.length).fill(1e9),q=[];for(const i of ADJ.by[name]||[]){D[i]=/GTX|SRT/.test(ST[i][1])?8:4;q.push(i)}
+ const done=new Uint8Array(ST.length);while(true){let u=-1,b=1e9;for(let i=0;i<D.length;i++)if(!done[i]&&D[i]<b){b=D[i];u=i}if(u<0)break;done[u]=1;for(const [v,w] of ADJ.a[u])if(D[u]+w<D[v])D[v]=D[u]+w}return D}
+function commute(c,D){let best=null;for(const a of c[13]){const t=a[1]+D[a[0]];if(t<1e8&&(!best||t<best.t))best={t:Math.round(t),s:ST[a[0]][0],w:a[1],bus:a[2]===1}}return best}
+const LN=s=>s.replace('수도권','').replace('경전철','')
+function u0(reg){const inc={incA:+$('incA').value||0,incB:+$('incB').value||0};const c=+$('cash').value||0;return Object.assign({region:reg?'reg':'cap',small:$('sz').value!=='2',asset:c,other:+$('other').value||0,marry:$('marry').value,kids:+$('kids').value,age:+$('age').value||0,baby:$('baby').checked,term:30,method:'ann',cash:c,own:0,first:$('first').checked,noB2:true},inc)}
+const pc=x=>x==null?'':`상위 ${x}%`;
+function run(){const w1=VAL('w1'),w2=VAL('w2'),cmax=+$('cmax').value,sz=$('sz').value,ag=+$('age2').value,yr=+R.last.slice(0,4);
+ const bad=[w1,w2].filter(w=>w&&!ADJ.by[w]);
+ if(!w1||bad.length){$('ans').innerHTML=`<h2>역 이름을 확인해 주세요</h2><p>${bad.length?bad.join(' · ')+' 역을 찾지 못했어요. ':''}목록에서 고르면 정확합니다(예 : 강남 · 여의도 · 판교 · 동탄).</p>`;$('rl').innerHTML='';$('more').hidden=true;return}
+ const D1=fromSt(w1),D2=w2?fromSt(w2):null;const uR=u0(1),uC=u0(0);const mR=maxPrice(uR),mC=maxPrice(uC);
+ const areas=VAL('area').split(/[,·\s]+/).filter(Boolean);
+ let L=[],nCm=0;
+ for(const c of R.cx){if(ag<99&&c[5]&&yr-c[5]>ag)continue;if($('park').checked&&!(c[8]>=1))continue;if($('stair').checked&&c[9]!=='계단')continue;
+  if(areas.length&&!areas.some(a=>c[1].includes(a)||c[2].includes(a)||c[0].includes(a)))continue;
+  const a1=commute(c,D1);if(!a1||a1.t>cmax)continue;const a2=D2?commute(c,D2):null;if(D2&&(!a2||a2.t>cmax))continue;
+  if($('walk').checked&&(a1.bus||a1.w>10))continue;nCm++;
+  const mx=c[7]?mR:mC;
+  for(const s of c[12]){if(sz!=='a'&&String(s[0])!==sz)continue;if(s[2]>mx)continue;L.push({c,s,a1,a2,mx})}}
+ if(sz==='a'){const seen={};L.sort((x,y)=>y.s[2]-x.s[2]);L=L.filter(o=>seen[o.c[0]+o.c[2]]?false:(seen[o.c[0]+o.c[2]]=1))}   // 상관없음 : 예산 안 가장 넓은 평형 하나
+ for(const o of L){const cm=Math.max(o.a1.t,o.a2?o.a2.t:0),age=o.c[5]?yr-o.c[5]:30;
+  o.cm=cm;const hh=o.c[6];o.sc=.30*Math.max(0,1-(cm-15)/Math.max(15,cmax-15))+.20*(o.c[11]!=null?(100-o.c[11])/100:.3)+.25*(o.s[7]!=null?(100-o.s[7])/100:.3)+.10*Math.max(0,1-age/40)+.15*(hh>=1000?1:hh>=500?.75:hh>=300?.5:.15)}
+ LAST={L,mR,mC,nCm,w1,w2,cmax,uR,uC};render()}
+function render(){const {L,mR,mC,nCm,w1,w2,cmax,uR,uC}=LAST;const K={score:(a,b)=>b.sc-a.sc,cm:(a,b)=>a.cm-b.cm||b.sc-a.sc,turn:(a,b)=>b.c[10]-a.c[10],cagr:(a,b)=>(b.s[6]??-99)-(a.s[6]??-99),peak:(a,b)=>(a.s[10]??999)-(b.s[10]??999),price:(a,b)=>a.s[2]-b.s[2]};
+ L.sort(K[SORT]);const top=L.slice().sort(K.score)[0];const cheap=L.filter(o=>o.s[10]!=null&&o.s[10]<90).sort(K.score)[0];
+ const szT={'0':'전용 60㎡ 이하','1':'전용 60~85㎡','2':'전용 85㎡ 초과','a':'예산 안 가장 넓은 평형'}[$('sz').value];
+ $('ans').innerHTML=`<h2>결론 세 가지</h2><ul>
+ <li><span class="nw">살 수 있는 최대 집값</span> : ${Math.abs(mR-mC)<.05?`<b>${fmt(mR,1)}억</b>`:`<b class="nw">규제지역 ${fmt(mR,1)}억</b> · <b class="nw">비규제 ${fmt(mC,1)}억</b>`}${mR<mC?' (서울 전역 · 경기 15곳은 대출이 적게 나와 더 낮음)':''}</li>
+ <li>${w1}${w2?' · '+w2:''} <span class="nw">출퇴근 ${cmax}분 안</span> 단지 ${nCm.toLocaleString()}곳 · <span class="nw">그 가운데</span> ${szT} <span class="nw">값이 예산 안인 곳</span> <b>${L.length.toLocaleString()}곳</b></li>
+ <li>${top?`<span class="nw">종합 1순위</span> : <b>${top.c[0]}</b> <span class="nw">(${top.c[1]} ${top.c[2]})</span> ${fmt(top.s[2],1)}억 · <span class="nw">출퇴근 ${top.cm}분</span>${cheap&&cheap!==top?`&nbsp;· <span class="nw">전고점보다 많이 낮은 곳</span> : <b>${cheap.c[0]}</b> <span class="nw">(전고점의 ${cheap.s[10]}%)</span>`:''}`:'조건에 맞는 단지가 없어요 : 출퇴근 시간을 늘리거나 평형 · 동네 조건을 풀어 보세요'}</li></ul>
+ <div class="how"><b>읽은 방식</b> : 가진 돈 ${fmt(uR.cash,1)}억 · 부부 연소득 ${(uR.incA+uR.incB).toLocaleString()}만 원 · ${uR.first?'생애최초':'생애최초 아님'}${uR.baby?' · 신생아 특례 대상':''} · 직장 역 ${w1}${w2?' · '+w2:''} · ${szT} · 은행 기준(2금융권 빼고) · 30년 원리금균등</div>`;
+ $('sum').textContent=`${w1}${w2?' · '+w2:''} · ${cmax}분 · 최대 ${Math.abs(mR-mC)<.05?fmt(mR,1):fmt(mR,1)+'~'+fmt(mC,1)}억`;
+ const S=L.slice(0,SHOW);$('rl').innerHTML=S.map((o,i)=>card(o,i+1)).join('');$('more').hidden=L.length<=SHOW;
+ $('srt').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===SORT))}
+function cm(a,w){return a?`${w} <b>${a.t}분</b> <small>(${a.s}역 ${a.bus?'버스 어림 ':'걸어서 '}${a.w}분)</small>`:''}
+function card(o,i){const c=o.c,s=o.s,u=c[7]?LAST.uR:LAST.uC,p=s[2];const Rr=calc(Object.assign({},u,{price:p}));const b=Rr.best;const loan=b?Math.min(b.max,Rr.need):0;const need=p+Rr.fees-loan;const mo=b?Math.round(monthly(loan,b.r,b.t,'ann')):0;
+ const yr=+R.last.slice(0,4);const pk=s[8]?`${fmt(s[8],1)}억(${s[9]}) · 지금 <b>${s[10]}%</b>`:'-';
+ return `<article class="rcd"><div class="t"><span class="rk">${i}</span><b>${c[0]}</b><small>${c[1]} ${c[2]} · ${c[5]||'-'}년(${c[5]?yr-c[5]:'-'}년 차) · ${c[6].toLocaleString()}세대${c[7]?' · 규제지역':''}</small></div>
+ <div class="pr"><span>전용 ${s[1]}㎡ <b>${fmt(p,2)}억</b> <small>${s[3]===3?`최근 3개월 중위 · ${s[4]}건`:'최근 1년 중위'}</small></span><span>${cm(o.a1,LAST.w1)}</span>${o.a2?`<span>${cm(o.a2,LAST.w2)}</span>`:''}</div>
+ <dl><dt>환금성</dt><dd>1년 ${c[10]}건/100세대 · ${pc(c[11])}</dd><dt>10년 상승률</dt><dd>${s[6]!=null?`연 ${s[6]}% · ${pc(s[7])}`:'2016년 거래 부족'}</dd>
+ <dt>전고점</dt><dd>${pk}</dd><dt>1년 최고</dt><dd>${fmt(s[5],2)}억</dd>
+ <dt>주차 · 구조</dt><dd>${c[8]!=null?`세대당 ${c[8]}대 <span class="${c[8]>=1.2?'ok':c[8]<0.8?'wk':''}">${c[8]>=1.2?'넉넉':c[8]<0.8?'부족':'보통'}</span>`:'주차 정보 없음'}${c[9]?' · '+c[9]+'식':''}</dd>
+ <dt>살 때 돈</dt><dd>대출 ${fmt(loan,2)}억 · 매달 ${mo.toLocaleString()}만 원 · 가진 돈 ${fmt(Math.min(need,u.cash),2)}억 사용(취득세 · 중개 · 등기 ${fmt(Rr.fees,2)}억 포함)${need>u.cash+1e-6?` <span class="ng">${fmt(need-u.cash,2)}억 모자람</span>`:''}</dd></dl></article>`}
+$('srt').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;SORT=b.dataset.s;SHOW=20;render()});
+$('more').onclick=()=>{SHOW+=20;render()};
+let touched=false;$('f').addEventListener('input',()=>{if(!touched){touched=true;$('sampleNote').hidden=true}});$('f').addEventListener('submit',e=>e.preventDefault());
+function show(){const r=location.hash==='#result';$('s1').hidden=r;$('s2').hidden=!r;if(r){SHOW=20;run()}window.scrollTo(0,0)}
+$('go').onclick=()=>{if(location.hash==='#result')show();else location.hash='result'};$('back').onclick=()=>{history.length>1&&location.hash==='#result'?history.back():(location.hash='')};
+addEventListener('hashchange',show);show();</script></div></main>
+<footer><div class="wrap"><p class="warn">투자 권유가 아닌 정보 제공입니다. 가격 전망은 공공자료로 계산한 추정이며 오차가 큽니다. 매수 · 매도 판단은 본인 책임입니다.</p>
+<p>자료 : 한국부동산원 매매지수 · 단지정보 · 청약홈, 국토교통부 주택인허가 · 미분양, 통계청 인구 · 인구총조사 통근 · <a href="method.html">자세한 출처 · 기준일 · 산식</a></p>
+<p><a href="privacy.html">개인정보 처리방침</a> · <a href="terms.html">이용약관</a> · <a href="method.html">방법론</a> · <a href="faq.html">자주 묻는 질문</a> · <a href="https://blog.naver.com/zipsunbae" target="_blank" rel="noopener">블로그</a><a href="https://x.com/zipsunbae" target="_blank" rel="noopener">X</a><a href="https://kmong.com/@%EC%A7%91%EC%84%A0%EB%B0%B0" target="_blank" rel="noopener">크몽</a> · 집선배 ZipSunbae · 내집마련, 먼저 사 본 선배에게 물어보세요</p></div></footer>
+<nav class="tabbar" aria-label="아래 메뉴"><a href="index.html">홈</a><a href="movein/index.html">지도</a><a href="loan.html" class=on>내 예산</a><a href="market.html">시장</a><a href="guide.html">가이드북</a></nav></body></html>
