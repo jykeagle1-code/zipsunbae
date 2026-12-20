@@ -116,6 +116,7 @@ table.cx a.ext{text-decoration:none;color:var(--tx);font-weight:700}table.cx a.e
 .pa.a{background:#FFF1DF;color:#7A4510}.pa.b{background:#E7F0FA;color:#1F3F66}
 .hq .hs{margin-top:10px}
 .ics.q8{grid-template-columns:repeat(4,minmax(0,1fr))}
+.faqmore{margin-top:10px;text-align:right}.faqmore a{font-size:13px;font-weight:700;color:var(--n);text-decoration:none}
 .st{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;background:#fff;border:1px solid var(--l);border-radius:14px;padding:14px}.sts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .sn{width:34px;height:34px;border-radius:50%;background:var(--n);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}.st b{font-size:16px}.st p{margin:4px 0 8px;color:var(--g);font-size:13.5px}
 .sl{display:flex;flex-wrap:wrap;gap:6px}.sl a{font-size:13px;border:1px solid var(--n);color:var(--n);border-radius:16px;padding:4px 12px;text-decoration:none;font-weight:700}
