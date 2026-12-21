@@ -135,7 +135,7 @@ table.cx a.ext{text-decoration:none;color:var(--tx);font-weight:700}table.cx a.e
 .tabbar{display:none}
 @media(max-width:720px){.mk{grid-template-columns:repeat(2,minmax(0,1fr))}.pa{min-height:118px}.pa b{font-size:17px}
 .hero2{flex-direction:column;align-items:stretch;gap:16px;padding:22px 18px}.hcard{width:100%;order:3}.hero2 .ht{order:1}.hcim .hi{width:168px;height:168px}.hcim::before{width:152px;height:152px}.hero2 h1{font-size:28px}
-.qnav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:12px;margin:2px -2px 16px;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}.qnav a{flex:none;width:66px}.qc{width:62px;height:62px}.qc img{width:56px;height:56px}.qnav b{font-size:11.5px}
+.qnav{flex-wrap:wrap;justify-content:center;gap:14px 8px;margin:2px 0 16px;padding:0}.qnav a{width:72px}.qc{width:62px;height:62px}.qc img{width:56px;height:56px}.qnav b{font-size:11.5px}
 .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:#fff;border-top:1px solid var(--l);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
 .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--g);text-decoration:none}.tabbar a.on{color:var(--n);font-weight:800}
 body{padding-bottom:64px}header nav{display:none}}
