@@ -151,7 +151,7 @@ details.note summary{cursor:pointer}
 <div class="wrap">
   <nav class="mvup" aria-label="상위 이동" style="display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;margin:0 0 12px;flex-wrap:wrap"><a href="../index.html" style="color:#1F3F66;text-decoration:none">← 집선배 홈</a><span style="color:#9AA3AE;font-weight:400">·</span><a href="index.html" style="color:#1F3F66;text-decoration:none">입주 지도 목록</a></nav><header class="top">
     <h1><label class="citysel"><span class="sr">지역</span><select id="citysel" aria-label="지역 선택"></select></label> 입주 예정 물량 지도</h1>
-  </header>
+  </header><div class="zonebar" style="margin:-2px 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:700;color:var(--ink,#1F3F66)"><span>권역 바로 선택</span><label class="citysel"><span class="sr">권역</span><select id="zonesel" aria-label="권역 선택"></select></label></div>
 
   <div class="main">
     <div class="mapwrap">
@@ -535,4 +535,12 @@ if(window.kakao&&kakao.maps){kakao.maps.load(initMap)}else{document.getElementBy
 <script>/* 집선배 : #gu=구 · #zone=권역 으로 바로 맞춤 */
 (function(){var m=decodeURIComponent(location.hash.slice(1)).match(/^(gu|zone)=(.+)$/);if(!m)return;var sc={t:m[1]==='zone'?'Z':'G',n:m[2]},k=0;
 (function go(){if((typeof map!=='undefined'&&map)||k++>60){try{pick(sc)}catch(e){}}else setTimeout(go,150)})()})();</script>
+<script>/* 집선배 : 권역 드롭다운 선택 */
+(function(){var sel=document.getElementById('zonesel');if(!sel)return;
+var zs=(typeof DATA!=='undefined'&&DATA.zones)?DATA.zones:[];
+if(!zs.length){var b=document.querySelector('.zonebar');if(b)b.style.display='none';return}
+sel.appendChild(new Option('권역 전체',''));zs.forEach(function(z){sel.appendChild(new Option(z.name,z.name))});
+function cur(){try{if(typeof scope==='undefined'||!scope)return '';if(scope.t==='Z')return scope.n;var z=zs.find(function(q){return q.gus.indexOf(scope.n)>=0});return z?z.name:''}catch(e){return ''}}
+sel.onchange=function(){var n=sel.value;try{pick(n?{t:'Z',n:n}:null)}catch(e){}setTimeout(function(){sel.value=cur()},0)};
+var tb=document.getElementById('gutab');if(tb)tb.addEventListener('click',function(){setTimeout(function(){sel.value=cur()},0)});})();</script>
 </html>
