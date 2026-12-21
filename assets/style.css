@@ -60,8 +60,8 @@ table.cx{width:100%;border-collapse:collapse;font-size:13.5px}table.cx th{color:
 table.cx th:first-child,table.cx td:first-child{text-align:left}table.cx td{padding:7px 4px;border-bottom:1px solid var(--l);text-align:right;white-space:nowrap}table.cx td.nm{white-space:normal}
 .mem a{color:var(--n);font-weight:700}
 
-.rk{padding:6px 14px}.rr{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(60px,30%) 52px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--l)}.rr:last-child{border-bottom:0}
-.rr .no{color:var(--g);font-size:12px;text-align:right}.rr .nm{font-weight:700;font-size:14px}.rr .nm a{text-decoration:none;color:var(--tx)}.rr .nm small{display:block;font-weight:400;color:var(--g);font-size:11.5px}
+.rnk{padding:6px 14px}.rr{display:grid;grid-template-columns:20px minmax(120px,1fr) auto minmax(40px,120px) 46px;gap:7px;align-items:center;padding:7px 0;border-bottom:1px solid var(--l)}.rr:last-child{border-bottom:0}
+.rr .no{color:var(--g);font-size:12px;text-align:right}.rr .nm{font-weight:700;font-size:14px;min-width:0}.rr .nm a{text-decoration:none;color:var(--tx)}.rr .ph{justify-self:start}.rr .ph .pill{margin-left:0}.rr .nm small{display:block;font-weight:400;color:var(--g);font-size:11.5px}
 .rr .bw{height:8px;background:var(--l);border-radius:4px}.rr .bw i{display:block;height:8px;border-radius:4px}.rr b{text-align:right;font-size:14px}
 table.cx a.ext{text-decoration:none;color:var(--tx);font-weight:700}table.cx a.ext:after{content:" ↗";color:var(--g);font-weight:400}table.cx small{color:var(--g)}
 
